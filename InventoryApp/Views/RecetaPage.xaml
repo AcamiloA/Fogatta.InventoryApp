@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:InventoryApp.ViewModels"
+             x:Class="InventoryApp.Views.RecetaPage">
+
+    <ContentPage.BindingContext>
+        <vm:RecetaViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto, Auto" VerticalOptions="Center">
+                <Label Text="Recetario" FontAttributes="Bold" FontSize="20" VerticalOptions="Center" Grid.Column="0" />
+                <ImageButton Source="logo.png" WidthRequest="30" HeightRequest="30" BackgroundColor="Transparent" Clicked="OnVolverInicioClicked" Grid.Column="1" />
+            </Grid>
+
+            <CollectionView ItemsSource="{Binding Recetas}"
+                            ItemsLayout="HorizontalList"
+                            HorizontalScrollBarVisibility="Never"
+                            HeightRequest="270">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Margin="10,0"
+                               Padding="15"
+                               WidthRequest="320"
+                               CornerRadius="15"
+                               BorderColor="LightGray"
+                               HasShadow="True">
+
+                            <VerticalStackLayout Spacing="8">
+                                <Label Text="{Binding Nombre}"
+                                       FontAttributes="Bold"
+                                       FontSize="18" />
+
+                                <Label Text="{Binding Categoria, StringFormat='Categoría: {0}'}"
+                                       FontSize="13"
+                                       TextColor="Gray" />
+
+                                <Label Text="{Binding PrecioBruto, StringFormat='Costo Bruto: {0:C}'}"
+                                       FontSize="13"
+                                       TextColor="Gray" />
+
+                                <Label Text="Insumos:" FontAttributes="Bold" FontSize="14" />
+
+                                <CollectionView ItemsSource="{Binding InsumosSeleccionados}"
+                                                HeightRequest="80"
+                                                VerticalScrollBarVisibility="Never">
+                                    <CollectionView.ItemTemplate>
+                                        <DataTemplate>
+                                            <Label Text="{Binding DescripcionVisual}" FontSize="12" TextColor="DarkSlateGray" />
+                                        </DataTemplate>
+                                    </CollectionView.ItemTemplate>
+                                </CollectionView>
+                            </VerticalStackLayout>
+
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

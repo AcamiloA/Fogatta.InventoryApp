@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"  
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"  
+             xmlns:vm="clr-namespace:InventoryApp.ViewModels"
+             x:Class="InventoryApp.Views.ProductoBasePage">  
+    <ScrollView>        
+        <VerticalStackLayout Padding="20" Spacing="15">
+            <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+                <Label Text="Productos Base"  
+                       FontAttributes="Bold"
+                       FontSize="20"  
+                       VerticalOptions="Center"  
+                       Grid.Column="0" />
+
+                <ImageButton Source="logo.png"  
+                             WidthRequest="30"  
+                             HeightRequest="30"  
+                             BackgroundColor="Transparent"  
+                             Clicked="OnVolverInicioClicked"  
+                             Grid.Column="1" />
+            </Grid>
+            <Label Text="Nombre del producto base" />
+            <Entry Placeholder="Ej: Vela Lavanda" Text="{Binding NombreProducto}" />
+
+            <Label Text="Categoría" />
+            <Entry Placeholder="Ej: Tamaño" Text="{Binding CategoriaProducto}" />
+
+            <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+                <Label Text="Selecciona insumos para la receta (opcional)"  
+                           FontAttributes="Bold"
+                           FontSize="15"  
+                           VerticalOptions="Center"  
+                           Grid.Column="0" />
+
+                <ImageButton Source="refresh.png"  
+                 WidthRequest="20"  
+                 HeightRequest="20"  
+                 BackgroundColor="Transparent"  
+                 Clicked="OnRefrescarClicked"  
+                 Grid.Column="1" />
+            </Grid>           
+            <CollectionView ItemsSource="{Binding InsumosDisponibles}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Padding="10" BorderColor="Gray" Margin="0,5">
+                            <VerticalStackLayout>
+                                <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center" Padding="5,0">
+
+                                    <HorizontalStackLayout Grid.Column="0" Spacing="5" VerticalOptions="Center">
+                                        <CheckBox IsChecked="{Binding Seleccionado}" />
+                                        <Label Text="{Binding Nombre}" FontAttributes="Bold" VerticalOptions="Center" />
+                                    </HorizontalStackLayout>
+                                </Grid>
+
+                                <Entry Placeholder="Cantidad usada en receta" 
+                                       Keyboard="Numeric" 
+                                       Text="{Binding CantidadUsada}" />
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label Text="Precio Bruto estimado (solo insumos seleccionados)" />
+            <Entry Text="{Binding PrecioBruto}" IsEnabled="False" />
+            <Button Text="Guardar producto base con receta"
+                    Command="{Binding GuardarProductoCommand}" />
+
+        </VerticalStackLayout>  
+    </ScrollView>  
+</ContentPage>

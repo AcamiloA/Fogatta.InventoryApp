@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:InventoryApp.ViewModels"
+             x:Class="InventoryApp.Views.InsumoPage">
+
+    <ContentPage.BindingContext>
+        <vm:InsumoViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+            <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+                <Label Text="Insumos"  
+                   FontAttributes="Bold"
+                   FontSize="20"  
+                   VerticalOptions="Center"  
+                   Grid.Column="0" />
+
+                    <ImageButton Source="logo.png"  
+                         WidthRequest="30"  
+                         HeightRequest="30"  
+                         BackgroundColor="Transparent"  
+                         Clicked="OnVolverInicioClicked"  
+                         Grid.Column="1" /> 
+            </Grid>
+            <Entry Placeholder="Nombre del insumo" Text="{Binding NuevoNombre}" />
+
+            <Entry Placeholder="Cantidad disponible" Text="{Binding NuevaCantidad}" Keyboard="Numeric" />
+
+            <Picker Title="Unidad de medida" ItemsSource="{Binding UnidadesDisponibles}" SelectedItem="{Binding NuevaUnidad}" />
+
+            <Entry Placeholder="Precio unitario" Text="{Binding NuevoPrecio}" Keyboard="Numeric" />
+
+            <Button Text="Agregar Insumo" Command="{Binding AgregarInsumoCommand}" />
+
+            <CollectionView ItemsSource="{Binding Insumos}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Margin="0,5" Padding="10" BorderColor="Gray">
+                            <VerticalStackLayout Spacing="5">
+                                <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+                                    <HorizontalStackLayout Grid.Column="0" Spacing="5" VerticalOptions="Center">
+                                        <Label Text="{Binding Nombre}" FontAttributes="Bold" VerticalOptions="Center" />
+                                    </HorizontalStackLayout>
+                                    <HorizontalStackLayout Grid.Column="1"   Spacing="5" HorizontalOptions="End" VerticalOptions="Center">
+                                        <ImageButton Source="edit.png"
+                                                     HeightRequest="20"
+                                                     WidthRequest="20"
+                                                     BackgroundColor="#6eb4ba"
+                                                     CornerRadius="5"
+                                                     Command="{Binding Source={RelativeSource AncestorType={x:Type vm:InsumoViewModel}}, Path=EditarInsumoCommand}"
+                                                     CommandParameter="{Binding .}" />
+
+                                        <ImageButton Source="delete.png"
+                                                     HeightRequest="20"
+                                                     WidthRequest="20"
+                                                     BackgroundColor="#c740f5"
+                                                     CornerRadius="5"
+                                                     Command="{Binding Source={RelativeSource AncestorType={x:Type vm:InsumoViewModel}}, Path=EliminarInsumoCommand}"
+                                                     CommandParameter="{Binding .}" />
+                                    </HorizontalStackLayout>
+                                </Grid>
+                                <Label Text="{Binding CantidadTotal, StringFormat='Cantidad: {0}'}" FontSize="13" TextColor="Gray" />
+                                <Label Text="{Binding PrecioTotal, StringFormat='Precio: {0:C}'}" FontSize="13" TextColor="Gray" />
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

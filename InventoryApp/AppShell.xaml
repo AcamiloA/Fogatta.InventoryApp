@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="InventoryApp.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:InventoryApp"
+    xmlns:views="clr-namespace:InventoryApp.Views"
+    Shell.FlyoutBehavior="Disabled"
+    Title="InventoryApp">
+
+    <ShellContent
+        ContentTemplate="{DataTemplate views:IndexPage}"
+        Route="IndexPage" />
+
+    <ShellContent 
+        ContentTemplate="{DataTemplate views:InsumoPage}" 
+        Route="InsumoPage" />
+
+    <ShellContent 
+        ContentTemplate="{DataTemplate views:ProductoBasePage}" 
+        Route="ProductoBasePage" />
+    
+    <ShellContent 
+        ContentTemplate="{DataTemplate views:FabricaPage}" 
+        Route="FabricaPage" />
+    
+    <ShellContent 
+        ContentTemplate="{DataTemplate views:EstanteriaPage}" 
+        Route="EstanteriaPage" />
+
+    <ShellContent 
+        ContentTemplate="{DataTemplate views:RecetaPage}" 
+        Route="RecetaPage" />
+
+</Shell>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:InventoryApp.ViewModels"
+             x:Class="InventoryApp.Views.ProductoPage">
+
+    <ContentPage.BindingContext>
+        <vm:ProductoViewModel />
+    </ContentPage.BindingContext>
+
+    <VerticalStackLayout Padding="20" Spacing="10">
+        <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+            <Label Text="Inventario de productos"  
+                   FontAttributes="Bold"
+                   FontSize="20"  
+                   VerticalOptions="Center"  
+                   Grid.Column="0" />
+
+            <ImageButton Source="logo.png"  
+                 WidthRequest="30"  
+                 HeightRequest="30"  
+                 BackgroundColor="Transparent"  
+                 Clicked="OnVolverInicioClicked"  
+                 Grid.Column="1" />     
+        </Grid>
+        <Entry Placeholder="Nombre del producto" Text="{Binding NuevoNombre}" />
+        <Entry Placeholder="Estantería" Text="{Binding NuevaEstanteria}" />
+        <Button Text="Agregar producto" Command="{Binding AgregarProductoCommand}" />
+
+        <Label Text="Productos:" FontAttributes="Bold" />
+        <CollectionView ItemsSource="{Binding Productos}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame BorderColor="Gray" Padding="10" Margin="5">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding Nombre}" FontSize="16" />
+                            <Label Text="Cantidad: {Binding Cantidad}" />
+                            <Label Text="Ubicación: {Binding Estanteria}" />
+
+                            <HorizontalStackLayout Spacing="10" Margin="0,5,0,0">
+                                <Button Text="Editar" 
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ProductoViewModel}}, Path=EditarProductoCommand}" 
+                                CommandParameter="{Binding .}" />
+
+                                <Button Text="Eliminar" 
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ProductoViewModel}}, Path=EliminarProductoCommand}" 
+                                CommandParameter="{Binding .}" 
+                                BackgroundColor="Red"
+                                TextColor="White"/>
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>

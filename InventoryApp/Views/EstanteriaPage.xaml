@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:InventoryApp.ViewModels"
+             x:Class="InventoryApp.Views.EstanteriaPage">
+
+    <ContentPage.BindingContext>
+        <vm:EstanteriaViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <!-- Encabezado -->
+            <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+                <Label Text="Inventario"
+                       FontAttributes="Bold"
+                       FontSize="20"
+                       VerticalOptions="Center"
+                       Grid.Column="0" />
+
+                <ImageButton Source="logo.png"
+                             WidthRequest="30"
+                             HeightRequest="30"
+                             BackgroundColor="Transparent"
+                             Clicked="OnVolverInicioClicked"
+                             Grid.Column="1" />
+            </Grid>
+
+            <!-- Botón toggle formulario -->
+            <Grid ColumnDefinitions="*,Auto" VerticalOptions="Start">
+                <Label Text="Agregar productos a una estantería"
+                       FontAttributes="Bold"
+                       FontSize="16"
+                       VerticalOptions="Center"
+                       Grid.Column="0" />
+
+                <ImageButton Source="add_green.png"
+                             WidthRequest="30"
+                             HeightRequest="30"
+                             BackgroundColor="Transparent"
+                             Clicked="OnAgregarAsignacionClicked"
+                             Grid.Column="1" />
+            </Grid>
+
+            <!-- Formulario de asignación -->
+            <Frame IsVisible="{Binding MostrarFormularioAsignacion}" Padding="10" BorderColor="Gray">
+                <VerticalStackLayout Spacing="10">
+
+                    <Label Text="Selecciona un lote disponible" />
+                    <Picker ItemsSource="{Binding LotesDisponibles}"
+                            ItemDisplayBinding="{Binding Serial}"
+                            SelectedItem="{Binding LoteSeleccionado}" />
+
+                    <Label Text="Estantería destino" />
+                    <Entry Placeholder="Ej: A1" Text="{Binding NombreEstanteria}" />
+
+                    <Label Text="{Binding StockDisponible, StringFormat='Máximo permitido: {0}'}"
+                           FontSize="12"
+                           TextColor="Gray" />
+                    <Entry Keyboard="Numeric"
+                           Placeholder="Cantidad a asignar"
+                           Text="{Binding CantidadAsignada}" />
+
+                    <Button Text="Asignar"
+                            Command="{Binding AsignarCommand}"
+                            BackgroundColor="Green"
+                            TextColor="White" />
+
+                    <Button Text="Cancelar"
+                            Clicked="OnCancelarFormulario"
+                            BackgroundColor="LightGray" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Título tabla -->
+            <Label Text="Lotes asignados a estanterías"
+                   FontAttributes="Bold"
+                   FontSize="16"
+                   Margin="0,10,0,0" />
+
+            <!-- Encabezado de la tabla -->
+            <Grid ColumnDefinitions="2.5*,2.5*,1.5*" Padding="10,5">
+                <Label Text="Serial" FontAttributes="Bold" Grid.Column="0" LineBreakMode="TailTruncation"/>
+                <Label Text="Estantería" FontAttributes="Bold" Grid.Column="1" LineBreakMode="TailTruncation"/>
+                <Label Text="Cantidad" FontAttributes="Bold" HorizontalTextAlignment="End" Grid.Column="2" LineBreakMode="TailTruncation"/>
+            </Grid>
+
+            <!-- Tabla de asignaciones -->
+            <CollectionView ItemsSource="{Binding Asignaciones}" Margin="0,0,0,20">
+
+                <CollectionView.EmptyView>
+                    <Label Text="No hay asignaciones aún."
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           TextColor="Gray" />
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid ColumnDefinitions="2.5*,2.5*,1.5*" Padding="10,5">
+                            <Label Grid.Column="0" Text="{Binding SerialLote}" />
+                            <Label Grid.Column="1" Text="{Binding NombreEstanteria}" />
+                            <Label Grid.Column="2" Text="{Binding CantidadAsignada}" HorizontalTextAlignment="End" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
